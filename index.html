@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff7f2" />
+  <title>Zahira Boutique | Dress Cute, Feel Great</title>
+</head>
+<body>
+  <div class="announcement">Islandwide delivery across Sri Lanka 🇱🇰</div>
+  <header class="site-header">
+    <a class="brand" href="#"><span class="brand-mark">🦕</span><span>Zahira <b>Boutique</b><small>Dress Cute • Feel Great</small></span></a>
+    <nav><a href="#shop">Shop</a><a href="#account">My account</a><a href="#contact">Contact</a></nav>
+    <a class="cart-link" href="#cart">
+  🛍️ My Cart (<span id="cart-count">0</span>)
+</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">A little style, a lot of joy</span>
+        <h1>Find your next<br><em>favourite look.</em></h1>
+        <p>Discover lovely styles, cheerful colours and boutique favourites from Zahira Boutique.</p>
+        <a class="primary-button" href="#shop">Explore collection</a>
+        <div class="trust">♡ Carefully selected styles &nbsp; • &nbsp; Delivery across Sri Lanka</div>
+      </div>
+      <div class="hero-art" aria-label="Dinosaur boutique mascot illustration"><div class="sun"></div><div class="dino">🦕</div><div class="bag">🛍️</div><div class="sparkle">✦</div></div>
+    </section>
+
+    <section class="section" id="shop">
+      <div class="section-heading"><div><span class="eyebrow">The collection</span><h2>Shop our favourites</h2></div><p>Prices shown in Sri Lankan Rupees (LKR).</p></div>
+      <div id="products" class="products"><div class="empty-state">Connect your Supabase project to load products here.</div></div>
+    </section>
+    <section class="section" id="cart">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">Your selection</span>
+      <h2>My Shopping Cart</h2>
+    </div>
+  </div>
+
+  <div id="cart-items">
+    <div class="empty-state">Your shopping cart is empty.</div>
+  </div>
+
+  <h3 id="cart-total">Total: LKR 0</h3>
+</section>
+
+    <section class="account-section" id="account">
+      <div><span class="eyebrow">Welcome to Zahira</span><h2>Your boutique account</h2><p>Create an account or sign in using your email address.</p></div>
+      <form id="auth-form" class="auth-card">
+        <label>Email address<input id="email" type="email" placeholder="you@example.com" required /></label>
+        <label>Password<input id="password" type="password" minlength="6" placeholder="At least 6 characters" required /></label>
+        <div class="auth-actions"><button type="submit" id="signup">Create account</button><button type="button" class="secondary" id="login">Sign in</button></div>
+        <p id="auth-message" role="status"></p>
+      </form>
+    </section>
+
+
+  </main>
+
+  <footer id="contact"><div class="brand"><span class="brand-mark">🦕</span><span>Zahira <b>Boutique</b><small>Dress Cute • Feel Great</small></span></div><p>Questions about an order? Contact the store team through its official WhatsApp number once configured.</p><small>© <span id="year"></span> Zahira Boutique</small></footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

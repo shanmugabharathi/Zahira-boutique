@@ -1,0 +1,403 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff7f2" />
+
+  <title>End-of-Day Cash Count | Zahira Boutique</title>
+</head>
+
+<body class="admin-page">
+
+  <!-- HEADER -->
+  <header class="site-header admin-header">
+
+    <a class="brand" href="admin.html">
+      <span class="brand-mark">🦕</span>
+      <span>
+        Zahira <b>Boutique</b>
+        <small>Shared Cash Drawer</small>
+      </span>
+    </a>
+
+    <nav class="admin-nav">
+
+      <a href="admin.html">Admin Home</a>
+
+      <a href="products.html">Products</a>
+
+      <a href="new-sale.html">New Sale</a>
+
+      <a href="payments.html">Payments</a>
+
+      <a href="sales-history.html">Sales History</a>
+
+      <a href="sales-reports.html"
+         id="reports-nav-link"
+         hidden>
+        Sales Reports
+      </a>
+
+      <a href="employees.html"
+         id="employee-nav-link"
+         hidden>
+        Employees
+      </a>
+
+    </nav>
+
+    <button id="admin-logout" type="button">
+      Logout
+    </button>
+
+  </header>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="admin-main">
+
+    <div id="access-status" class="empty-state">
+      Checking your account permissions...
+    </div>
+
+
+    <section id="page-content" hidden>
+
+      <!-- PAGE HEADING -->
+      <div class="admin-page-heading">
+
+        <div>
+
+          <span class="eyebrow">
+            Daily shared drawer closing
+          </span>
+
+          <h1>💵 End-of-Day Cash Reconciliation</h1>
+
+          <p>
+            Count all physical notes and coins in Zahira Boutique's
+            shared cash drawer.
+          </p>
+
+          <p>
+            Signed in as:
+            <strong id="admin-user-email"></strong>
+          </p>
+
+          <p>
+            Account type:
+            <strong id="admin-user-role"></strong>
+          </p>
+
+        </div>
+
+        <a class="secondary-link" href="admin.html">
+          ← Admin Home
+        </a>
+
+      </div>
+
+
+      <!-- CASH RECONCILIATION FORM -->
+      <section class="admin-panel">
+
+        <h2>🏦 Shared Cash Drawer</h2>
+
+        <p class="muted-note">
+          All employees' completed Cash sales are combined
+          to calculate the expected cash amount.
+          Card and bank-transfer sales are excluded.
+        </p>
+
+
+        <form id="cash-reconciliation-form"
+              class="admin-form">
+
+
+          <!-- BUSINESS DATE -->
+          <label for="cash-business-date">
+
+            Business Date (Sri Lanka Time)
+
+            <input
+              id="cash-business-date"
+              type="date"
+              required
+            />
+
+          </label>
+
+
+          <!-- EXPECTED CASH -->
+          <div class="cash-expected-card">
+
+            <div>
+              <span>
+                Expected Cash from All Employees
+              </span>
+
+              <p class="muted-note">
+                Based on paid Cash transactions
+              </p>
+            </div>
+
+            <strong id="expected-cash-value">
+              Loading...
+            </strong>
+
+          </div>
+
+
+          <hr />
+
+
+          <!-- NOTE COUNT -->
+          <h2>💴 Count Banknotes</h2>
+
+          <p class="muted-note">
+            Enter the number of notes of each denomination
+            physically available in the shared cash drawer.
+          </p>
+
+
+          <div class="cash-denomination-grid">
+
+
+            <label for="note-5000">
+              LKR 5,000 Notes
+
+              <input
+                id="note-5000"
+                class="cash-note-count"
+                data-denomination="5000"
+                type="number"
+                min="0"
+                max="1000000"
+                step="1"
+                value="0"
+                inputmode="numeric"
+              />
+            </label>
+
+
+            <label for="note-1000">
+              LKR 1,000 Notes
+
+              <input
+                id="note-1000"
+                class="cash-note-count"
+                data-denomination="1000"
+                type="number"
+                min="0"
+                max="1000000"
+                step="1"
+                value="0"
+                inputmode="numeric"
+              />
+            </label>
+
+
+            <label for="note-500">
+              LKR 500 Notes
+
+              <input
+                id="note-500"
+                class="cash-note-count"
+                data-denomination="500"
+                type="number"
+                min="0"
+                max="1000000"
+                step="1"
+                value="0"
+                inputmode="numeric"
+              />
+            </label>
+
+
+            <label for="note-100">
+              LKR 100 Notes
+
+              <input
+                id="note-100"
+                class="cash-note-count"
+                data-denomination="100"
+                type="number"
+                min="0"
+                max="1000000"
+                step="1"
+                value="0"
+                inputmode="numeric"
+              />
+            </label>
+
+
+            <label for="note-50">
+              LKR 50 Notes
+
+              <input
+                id="note-50"
+                class="cash-note-count"
+                data-denomination="50"
+                type="number"
+                min="0"
+                max="1000000"
+                step="1"
+                value="0"
+                inputmode="numeric"
+              />
+            </label>
+
+
+            <label for="note-20">
+              LKR 20 Notes
+
+              <input
+                id="note-20"
+                class="cash-note-count"
+                data-denomination="20"
+                type="number"
+                min="0"
+                max="1000000"
+                step="1"
+                value="0"
+                inputmode="numeric"
+              />
+            </label>
+
+
+          </div>
+
+
+          <!-- COINS -->
+          <hr />
+
+          <h3>🪙 Coins</h3>
+
+          <label for="cash-other-coins">
+
+            Total Value of Coins (LKR)
+
+            <input
+              id="cash-other-coins"
+              type="number"
+              min="0"
+              max="1000000000"
+              step="1"
+              value="0"
+              inputmode="numeric"
+            />
+
+          </label>
+
+
+          <!-- PHYSICAL CASH TOTAL -->
+          <div class="cash-count-card">
+
+            <div>
+              <span>Physical Cash in Shared Drawer</span>
+
+              <p class="muted-note">
+                Automatically calculated
+              </p>
+            </div>
+
+            <strong id="cash-counted-preview">
+              LKR 0
+            </strong>
+
+          </div>
+
+
+          <!-- SUBMIT -->
+          <button
+            type="submit"
+            id="submit-cash-count"
+          >
+            Submit Shared Drawer Count
+          </button>
+
+
+          <p
+            id="cash-count-message"
+            class="form-message"
+            role="status"
+            aria-live="polite">
+          </p>
+
+
+          <!-- RESULTS -->
+          <div
+            id="cash-reconciliation-result"
+            class="cash-result-panel"
+            hidden
+            aria-live="polite">
+          </div>
+
+
+        </form>
+
+      </section>
+
+
+      <!-- OWNER REVIEW -->
+      <section
+        id="owner-cash-review"
+        class="admin-panel"
+        hidden>
+
+
+        <div class="button-row">
+
+          <h2>⚠️ Shared Drawer Review</h2>
+
+          <button
+            type="button"
+            id="refresh-owner-cash-review"
+            class="secondary-button">
+            Refresh
+          </button>
+
+        </div>
+
+
+        <p class="muted-note">
+          Owner view: review the shared drawer count,
+          expected cash, physical cash and any shortage
+          or surplus submitted by employees.
+        </p>
+
+
+        <p
+          id="owner-cash-review-message"
+          class="form-message"
+          role="status">
+        </p>
+
+
+        <div
+          id="owner-cash-review-list"
+          class="admin-card-grid">
+        </div>
+
+
+      </section>
+
+
+      <!-- END OWNER REVIEW -->
+
+    </section>
+
+  </main>
+
+
+  <!-- CASH RECONCILIATION JAVASCRIPT -->
+  <script
+    type="module"
+    src="/src/cash-reconciliation.js">
+  </script>
+
+</body>
+</html>

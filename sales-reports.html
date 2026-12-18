@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff7f2" />
+  <title>Sales Reports | Zahira Boutique</title>
+</head>
+<body class="admin-page">
+  <header class="site-header admin-header">
+    <a class="brand" href="admin.html"><span class="brand-mark">🦕</span><span>Zahira <b>Boutique</b><small>Owner Reports</small></span></a>
+    <nav class="admin-nav">
+      <a href="admin.html">Admin Home</a>
+      <a href="products.html">Products</a>
+      <a href="new-sale.html">New Sale</a>
+      <a href="payments.html">Payments</a>
+      <a href="sales-history.html">Sales History</a>
+      <a href="employees.html">Employees</a>
+    </nav>
+    <button id="admin-logout" type="button">Logout</button>
+  </header>
+
+  <main class="admin-main">
+    <div id="access-status" class="empty-state">Checking Owner permissions...</div>
+    <section id="page-content" hidden>
+      <div class="admin-page-heading">
+        <div>
+          <span class="eyebrow">Owner only</span>
+          <h1>📊 Sales Reports</h1>
+          <p>Revenue and payment summaries from recorded POS sales.</p>
+        </div>
+        <a class="secondary-link" href="admin.html">← Admin Home</a>
+      </div>
+
+      <section class="admin-panel">
+        <h2>Report Period</h2>
+        <div class="button-row report-presets">
+          <button type="button" data-report-days="1">Today</button>
+          <button type="button" data-report-days="7">Last 7 days</button>
+          <button type="button" data-report-days="30">Last 30 days</button>
+          <button type="button" data-report-days="90">Last 90 days</button>
+        </div>
+        <form id="report-filter-form" class="admin-form report-filter-form">
+          <div class="admin-form-grid">
+            <label>From date<input id="report-start-date" type="date" required></label>
+            <label>To date<input id="report-end-date" type="date" required></label>
+          </div>
+          <div class="button-row">
+            <button type="submit" id="load-report-button">Generate Report</button>
+            <button type="button" id="export-report-csv" class="secondary-button" disabled>Export CSV</button>
+          </div>
+        </form>
+        <p id="report-message" class="form-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="admin-panel">
+        <h2>Sales Summary</h2>
+        <div id="report-summary-cards" class="admin-card-grid">
+          <p>Select a period and generate a report.</p>
+        </div>
+      </section>
+
+      <section class="admin-panel">
+        <h2>Payment Breakdown</h2>
+        <div id="report-payment-breakdown"></div>
+      </section>
+
+      <p class="muted-note">Revenue includes sales marked PAID within the selected period. Pending and cancelled amounts are shown separately and are not included in paid revenue.</p>
+    </section>
+  </main>
+  <script type="module" src="/src/sales-reports.js"></script>
+</body>
+</html>

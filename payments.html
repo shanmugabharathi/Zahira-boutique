@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff7f2" /><title>Payments | Zahira Boutique</title>
+</head><body class="admin-page">
+<header class="site-header admin-header">
+  <a class="brand" href="admin.html"><span class="brand-mark">🦕</span><span>Zahira <b>Boutique</b><small>Payment Desk</small></span></a>
+  <nav class="admin-nav"><a href="admin.html">Admin Home</a><a href="products.html">Products</a><a href="new-sale.html">New Sale</a><a href="sales-history.html">Sales History</a><a href="sales-reports.html" id="reports-nav-link" hidden>Sales Reports</a></nav>
+  <button id="admin-logout" type="button">Logout</button>
+</header>
+<main class="admin-main">
+  <div id="access-status" class="empty-state">Checking your account permissions...</div>
+  <section id="page-content" hidden>
+    <div class="admin-page-heading"><div><span class="eyebrow">Payment desk</span><h1>💳 Payments</h1><p>Select a payment method and record employee verification.</p></div><a class="secondary-link" href="admin.html">← Admin Home</a></div>
+    <div id="pending-sales-queue" class="admin-panel" hidden>
+      <div class="button-row"><h2>Pending Payments</h2><button type="button" id="refresh-pending-sales">Refresh</button></div>
+      <p id="pending-sales-message" class="form-message" role="status">Loading pending payments...</p>
+      <div id="pending-sales-list" class="admin-card-grid"></div>
+    </div>
+    <div id="payment-draft-panel" class="admin-panel" hidden>
+      <h2>Sale Summary</h2>
+      <div id="payment-draft-items"></div>
+      <h2 id="payment-draft-total">Total: LKR 0</h2>
+      <form id="pending-sale-form" class="admin-form">
+        <label>Customer Name (optional)<input id="payment-customer-name" type="text" maxlength="160"></label>
+        <label>Customer Phone (optional)<input id="payment-customer-phone" type="tel" maxlength="40"></label>
+        <label>Payment Method<select id="payment-method" required><option value="cash">Cash</option><option value="bank_transfer">Bank Transfer</option><option value="card">Card</option></select></label>
+        <p class="muted-note">Continue creates a pending sale. It does not mark payment as received.</p>
+        <button type="submit" id="create-pending-sale">Create Pending Sale</button>
+        <p id="payment-message" class="form-message" role="status"></p>
+      </form>
+    </div>
+    <div id="pending-payment-panel" class="admin-panel" hidden>
+      <h2>Confirm Payment Received</h2>
+      <div id="pending-payment-summary"></div>
+      <label>Payment Reference (optional)<input id="payment-reference" type="text" maxlength="120" placeholder="Bank or terminal reference"></label>
+      <p class="muted-note">Before confirming, verify the cash, bank transfer or card-terminal result was actually received.</p>
+      <button type="button" id="confirm-sale-payment">Confirm Payment Received</button>
+      <p id="confirmation-message" class="form-message" role="status"></p>
+    </div>
+    <div id="sale-receipt" class="admin-panel" hidden>
+      <div id="receipt-content" class="receipt-content"></div>
+      <div class="button-row"><button type="button" id="print-receipt">Print Receipt</button><a class="secondary-link" href="new-sale.html">Create another sale</a></div>
+    </div>
+    <p id="payment-empty-message" class="form-message" role="status"></p>
+  </section>
+</main>
+<script type="module" src="/src/payments.js"></script>
+</body></html>

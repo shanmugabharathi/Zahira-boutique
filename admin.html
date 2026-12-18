@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff7f2" />
+  <title>Admin Home | Zahira Boutique</title>
+</head>
+<body class="admin-page">
+  <header class="site-header admin-header">
+    <a class="brand" href="admin.html"><span class="brand-mark">🦕</span><span>Zahira <b>Boutique</b><small>Management Home</small></span></a>
+    <nav class="admin-nav">
+      <a href="products.html">Products</a>
+      <a href="new-sale.html">New Sale</a>
+      <a href="payments.html">Payments</a>
+      <a href="sales-history.html">Sales History</a>
+      <a href="cash-reconciliation.html">Cash Count</a>
+      <a href="sales-reports.html" id="reports-nav-link" hidden>Sales Reports</a>
+      <a href="employees.html" id="employee-nav-link" hidden>Employees</a>
+    </nav>
+    <button id="admin-logout" type="button">Logout</button>
+  </header>
+
+  <main class="admin-main">
+    <div id="access-status" class="empty-state">Checking your account permissions...</div>
+    <section id="page-content" hidden>
+      <div class="admin-welcome">
+        <span class="eyebrow">Management Workspace</span>
+        <h1>Welcome to Zahira Boutique</h1>
+        <p>Signed in as <strong id="admin-user-email"></strong></p>
+        <p>Account type: <strong id="admin-user-role"></strong></p>
+      </div>
+      <section id="cash-alerts-panel"
+  class="admin-panel cash-alerts-panel"
+  hidden
+  role="alert"
+  aria-live="assertive">
+
+  <h2>⚠️ Cash Reconciliation Alerts</h2>
+
+  <p id="cash-alerts-summary"></p>
+
+  <div id="cash-alerts-list"></div>
+
+  <a class="primary-button"
+     href="cash-reconciliation.html">
+    Review Cash Counts
+  </a>
+
+</section>
+      <div class="admin-card-grid">
+        <a class="admin-link-card" href="products.html"><span>📦</span><h2>Products</h2><p>Add, edit, search products and manage stock.</p><strong>Open Products →</strong></a>
+        <a class="admin-link-card" href="new-sale.html"><span>🛍️</span><h2>New Sale</h2><p>Select items and prepare a customer bill.</p><strong>Create Sale →</strong></a>
+        <a class="admin-link-card" href="payments.html"><span>💳</span><h2>Payments</h2><p>Review pending sales and confirm received payments.</p><strong>Open Payments →</strong></a>
+        <a class="admin-link-card" href="sales-history.html"><span>🧾</span><h2>Sales History</h2><p>Review transactions and sale details.</p><strong>View History →</strong></a>
+        <a class="admin-link-card"
+   href="cash-reconciliation.html">
+
+  <span>💵</span>
+
+  <h2>End-of-Day Cash Count</h2>
+
+  <p>Enter note quantities and reconcile daily cash.</p>
+
+  <strong>Close Cash Till →</strong>
+
+</a>
+        <a class="admin-link-card" href="sales-reports.html" id="sales-reports-card" hidden><span>📊</span><h2>Sales Reports</h2><p>Review revenue, completed sales and payment breakdowns.</p><strong>Open Reports →</strong></a>
+        <a class="admin-link-card" href="employees.html" id="employee-management-card" hidden><span>👥</span><h2>Employee Management</h2><p>Grant or remove staff access.</p><strong>Manage Employees →</strong></a>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/src/admin.js"></script>
+</body>
+</html>

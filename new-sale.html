@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff7f2" /><title>New Sale | Zahira Boutique</title>
+</head><body class="admin-page">
+<header class="site-header admin-header">
+  <a class="brand" href="admin.html"><span class="brand-mark">🦕</span><span>Zahira <b>Boutique</b><small>New Sale</small></span></a>
+  <nav class="admin-nav"><a href="admin.html">Admin Home</a><a href="products.html">Products</a><a href="payments.html">Payments</a><a href="sales-history.html">Sales History</a><a href="sales-reports.html" id="reports-nav-link" hidden>Sales Reports</a></nav>
+  <button id="admin-logout" type="button">Logout</button>
+</header>
+<main class="admin-main">
+  <div id="access-status" class="empty-state">Checking your account permissions...</div>
+  <section id="page-content" hidden>
+    <div class="admin-page-heading"><div><span class="eyebrow">Point of Sale</span><h1>🛍️ Create New Sale</h1><p>Search products and select the items for this customer.</p></div><a class="secondary-link" href="admin.html">← Admin Home</a></div>
+    <div class="admin-panel">
+      <h2>Search Products</h2>
+      <input id="sale-product-search" class="search-input" type="search" placeholder="Search product name or category...">
+      <div id="sale-product-results" class="admin-card-grid"><p>Loading products...</p></div>
+    </div>
+    <div class="admin-panel">
+      <h2>Selected Items</h2>
+      <div id="sale-cart"><p>No products selected yet.</p></div>
+      <h2 id="sale-total">Total: LKR 0</h2>
+      <p id="sale-message" class="form-message" role="status"></p>
+      <div class="button-row"><button type="button" id="clear-sale" class="secondary-button">Clear Sale</button><button type="button" id="continue-to-payment">Continue to Payment →</button></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="/src/new-sale.js"></script>
+</body></html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff7f2" /><title>Employee Management | Zahira Boutique</title>
+</head><body class="admin-page">
+<header class="site-header admin-header">
+  <a class="brand" href="admin.html"><span class="brand-mark">🦕</span><span>Zahira <b>Boutique</b><small>Owner Controls</small></span></a>
+  <nav class="admin-nav"><a href="admin.html">Admin Home</a><a href="products.html">Products</a><a href="new-sale.html">New Sale</a><a href="sales-history.html">Sales History</a><a href="sales-reports.html" id="reports-nav-link" hidden>Sales Reports</a></nav>
+  <button id="admin-logout" type="button">Logout</button>
+</header>
+<main class="admin-main">
+  <div id="access-status" class="empty-state">Checking Owner permissions...</div>
+  <section id="page-content" hidden>
+    <div class="admin-page-heading"><div><span class="eyebrow">Owner only</span><h1>👥 Employee Management</h1><p>Grant or remove staff access for existing Supabase accounts.</p></div><a class="secondary-link" href="admin.html">← Admin Home</a></div>
+    <div class="admin-panel">
+      <h2>Grant Staff Access</h2>
+      <form id="employee-access-form" class="admin-form">
+        <label>Employee account email<input id="employee-email" type="email" required placeholder="employee@example.com"></label>
+        <button type="submit">Grant Staff Access</button>
+        <p id="employee-message" class="form-message" role="status"></p>
+      </form>
+      <p class="muted-note">The employee must already have a registered Supabase account. Staff cannot grant access to themselves or promote themselves to Owner.</p>
+    </div>
+    <div class="admin-panel">
+      <div class="button-row"><h2>Approved Employees</h2><button type="button" id="refresh-employees">Refresh</button></div>
+      <div id="employee-list" class="admin-card-grid">Loading employees...</div>
+    </div>
+  </section>
+</main>
+<script type="module" src="/src/employees.js"></script>
+</body></html>

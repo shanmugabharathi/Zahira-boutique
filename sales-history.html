@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff7f2" /><title>Sales History | Zahira Boutique</title>
+</head><body class="admin-page">
+<header class="site-header admin-header">
+  <a class="brand" href="admin.html"><span class="brand-mark">🦕</span><span>Zahira <b>Boutique</b><small>Sales History</small></span></a>
+  <nav class="admin-nav"><a href="admin.html">Admin Home</a><a href="products.html">Products</a><a href="new-sale.html">New Sale</a><a href="sales-reports.html" id="reports-nav-link" hidden>Sales Reports</a><a href="payments.html">Payments</a></nav>
+  <button id="admin-logout" type="button">Logout</button>
+</header>
+<main class="admin-main">
+  <div id="access-status" class="empty-state">Checking your account permissions...</div>
+  <section id="page-content" hidden>
+    <div class="admin-page-heading"><div><span class="eyebrow">Transactions</span><h1>🧾 Sales History</h1><p>Owners can see all sales. Staff can see their own sales.</p></div><a class="secondary-link" href="admin.html">← Admin Home</a></div>
+    <div class="admin-panel">
+      <div class="button-row"><h2>Recent Transactions</h2><button type="button" id="refresh-sales-history">Refresh</button></div>
+      <p id="sales-history-message" class="form-message" role="status">Loading sales...</p>
+      <div id="sales-history-list" class="admin-card-grid"></div>
+    </div>
+    <div id="sales-history-details" class="admin-panel" hidden>
+      <h2>Transaction Details</h2>
+      <div id="sales-history-detail-content"></div>
+      <button type="button" id="back-to-sales-history" class="secondary-button">← Back to Sales History</button>
+    </div>
+  </section>
+</main>
+<script type="module" src="/src/sales-history.js"></script>
+</body></html>
